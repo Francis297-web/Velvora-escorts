@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/jpeg" href="static/mukul-kumar-oWfo8H7wvWo-unsplash.jpg">
+  <link rel="apple-touch-icon" href="static/mukul-kumar-oWfo8H7wvWo-unsplash.jpg">
   <meta name="theme-color" content="#080808">
   <title>Your Account | Private Connections</title>
   <style>
@@ -55,6 +57,17 @@
       font-family: Georgia, serif;
       font-size: 18px;
       letter-spacing: 2px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-image {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--gold);
     }
 
     main {
@@ -237,7 +250,10 @@
 </head>
 <body>
   <header>
-    <a class="brand" href="index.html">PRIVATE CONNECTIONS</a>
+    <a class="brand" href="index.html">
+      <img class="brand-image" src="static/mukul-kumar-oWfo8H7wvWo-unsplash.jpg" alt="Mukul Kumar">
+      <span>PRIVATE CONNECTIONS</span>
+    </a>
     <a href="index.html">Back to directory</a>
   </header>
 
