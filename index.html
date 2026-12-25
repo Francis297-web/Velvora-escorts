@@ -83,6 +83,10 @@ nav {
   gap: 25px;
 }
 
+.nav-toggle {
+  display: none;
+}
+
 nav a {
   color: #ddd;
   font-size: 13px;
@@ -467,12 +471,57 @@ footer {
 @media(max-width:650px) {
 
   header {
-    flex-direction: column;
-    gap: 18px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0;
+    padding: 12px 5%;
+  }
+
+  .logo {
+    gap: 8px;
+    font-size: 16px;
+    letter-spacing: 2px;
+  }
+
+  .logo-image {
+    width: 38px;
+    height: 38px;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+    width: 42px;
+    height: 42px;
+    margin-left: auto;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--gold);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--gold);
+    font-size: 24px;
+    cursor: pointer;
   }
 
   nav {
-    gap: 16px;
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    gap: 0;
+    padding-top: 8px;
+  }
+
+  header.menu-open nav {
+    display: flex;
+  }
+
+  nav {
+    gap: 0;
+  }
+
+  nav a {
+    padding: 12px 4px;
+    border-top: 1px solid #3c3020;
   }
 
   .container {
@@ -521,6 +570,17 @@ footer {
 }
 
 @media(max-width:370px) {
+  .logo {
+    gap: 6px;
+    font-size: 14px;
+    letter-spacing: 1px;
+  }
+
+  .logo-image {
+    width: 34px;
+    height: 34px;
+  }
+
   .profiles {
     grid-template-columns: 1fr;
   }
@@ -538,7 +598,11 @@ footer {
     <span>PRIVATE CONNECTIONS</span>
   </div>
 
-  <nav>
+  <button class="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-nav">
+    <span id="nav-toggle-icon" aria-hidden="true">☰</span>
+  </button>
+
+  <nav id="site-nav">
     <a href="#home">HOME</a>
     <a href="#experience">EXPERIENCE</a>
     <a href="#profiles">DIRECTORY</a>
@@ -949,6 +1013,32 @@ footer {
 <!-- INTERNAL JAVASCRIPT -->
 
 <script>
+
+const navToggle = document.querySelector(".nav-toggle");
+const siteNav = document.getElementById("site-nav");
+
+function setNavOpen(isOpen) {
+  document.querySelector("header").classList.toggle("menu-open", isOpen);
+  navToggle.setAttribute("aria-expanded", String(isOpen));
+  navToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+  document.getElementById("nav-toggle-icon").textContent = isOpen ? "×" : "☰";
+}
+
+navToggle.addEventListener("click", () => {
+  setNavOpen(navToggle.getAttribute("aria-expanded") !== "true");
+});
+
+siteNav.addEventListener("click", event => {
+  if (event.target.closest("a")) {
+    setNavOpen(false);
+  }
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    setNavOpen(false);
+  }
+});
 
 function toggleWhatsApp() {
 
