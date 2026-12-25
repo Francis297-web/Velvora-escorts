@@ -1,0 +1,723 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PRIVATE CONNECTIONS FOR YOUR LUXURY😉 | Premium Directory</title>
+
+<style>
+/* =========================
+   GLOBAL DESIGN
+========================= */
+
+:root {
+  --black: #080808;
+  --panel: #151515;
+  --gold: #d6b36a;
+  --light-gold: #f0d69e;
+  --text: #f5f0e7;
+  --muted: #aaa;
+  --green: #25d366;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--black);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 20px 6%;
+  background: rgba(8,8,8,.97);
+  border-bottom: 1px solid #3c3020;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  color: var(--gold);
+  font-family: Georgia, serif;
+  font-size: 23px;
+  letter-spacing: 3px;
+}
+
+nav {
+  display: flex;
+  gap: 25px;
+}
+
+nav a {
+  color: #ddd;
+  font-size: 13px;
+}
+
+nav a:hover {
+  color: var(--gold);
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero {
+  min-height: 460px;
+  padding: 90px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background:
+    radial-gradient(ellipse at center,
+    #493722 0%, #17120d 35%, #080808 75%);
+}
+
+.hero h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(38px, 6vw, 68px);
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+
+.hero p {
+  max-width: 600px;
+  color: #bbb;
+  line-height: 1.9;
+}
+
+.gold-button {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 15px 30px;
+  background: var(--gold);
+  color: #111;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+.container {
+  max-width: 1250px;
+  margin: auto;
+  padding: 65px 22px;
+}
+
+.section-title {
+  font-family: Georgia, serif;
+  color: var(--gold);
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.section-subtitle {
+  color: var(--muted);
+  margin-bottom: 30px;
+  line-height: 1.7;
+}
+
+/* =========================
+   SEARCH FILTERS
+========================= */
+
+.filters {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 35px;
+}
+
+.filters input,
+.filters select {
+  flex: 1;
+  min-width: 180px;
+  background: #171717;
+  border: 1px solid #594626;
+  color: white;
+  padding: 14px;
+  border-radius: 5px;
+  outline: none;
+}
+
+/* =========================
+   PROFILE CARDS
+========================= */
+
+.profiles {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(245px, 1fr));
+  gap: 25px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid #33291d;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold);
+  box-shadow: 0 10px 30px #0009;
+}
+
+.profile-image {
+  position: relative;
+  height: 290px;
+  overflow: hidden;
+  background: #282016;
+}
+
+.profile-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: .4s;
+}
+
+.card:hover .profile-image img {
+  transform: scale(1.05);
+}
+
+.verified {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: #171717dd;
+  color: var(--gold);
+  padding: 7px 11px;
+  font-size: 11px;
+  border-radius: 20px;
+}
+
+.profile-content {
+  padding: 20px;
+}
+
+.profile-content h3 {
+  font-family: Georgia, serif;
+  color: var(--gold);
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.profile-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: #bbb;
+  font-size: 12px;
+  margin-bottom: 14px;
+}
+
+.rating {
+  color: var(--gold);
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+
+.description {
+  color: #aaa;
+  font-size: 13px;
+  line-height: 1.8;
+  min-height: 45px;
+}
+
+.price {
+  color: var(--gold-light);
+  font-size: 18px;
+  font-weight: bold;
+  margin-top: 16px;
+}
+
+.price small {
+  font-size: 11px;
+  color: #888;
+  font-weight: normal;
+}
+
+.contact {
+  display: block;
+  text-align: center;
+  background: var(--gold);
+  color: #111;
+  padding: 13px;
+  border-radius: 5px;
+  margin-top: 17px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.contact:hover {
+  background: var(--light-gold);
+}
+
+/* =========================
+   INFORMATION SECTION
+========================= */
+
+.notice {
+  margin-top: 45px;
+  padding: 25px;
+  background: #17140f;
+  border: 1px solid #594626;
+  border-radius: 7px;
+  color: #bbb;
+  line-height: 1.9;
+  font-size: 13px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+  border-top: 1px solid #302719;
+  padding: 35px 15px;
+  text-align: center;
+  color: #777;
+  font-size: 12px;
+  line-height: 2;
+}
+
+/* =========================
+   FLOATING WHATSAPP
+========================= */
+
+.whatsapp-float {
+  position: fixed;
+  right: 22px;
+  bottom: 25px;
+  z-index: 9999;
+}
+
+.wa-main {
+  background: var(--green);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 16px 22px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 5px 20px #0009;
+}
+
+.wa-options {
+  display: none;
+  background: #171717;
+  border: 1px solid var(--gold);
+  border-radius: 10px;
+  padding: 12px;
+  min-width: 230px;
+  margin-bottom: 12px;
+}
+
+.wa-options.show {
+  display: block;
+}
+
+.wa-options a {
+  display: block;
+  padding: 14px 8px;
+  color: white;
+  font-size: 13px;
+  border-bottom: 1px solid #333;
+}
+
+.wa-options a:hover {
+  color: var(--green);
+}
+
+.wa-options a:last-child {
+  border-bottom: none;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media(max-width:650px) {
+
+  header {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  nav {
+    gap: 16px;
+  }
+
+  .container {
+    padding: 45px 16px;
+  }
+
+  .profile-image {
+    height: 260px;
+  }
+
+  .profiles {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .profile-content {
+    padding: 13px;
+  }
+
+  .profile-content h3 {
+    font-size: 18px;
+  }
+
+  .profile-meta {
+    gap: 7px;
+  }
+}
+
+@media(max-width:370px) {
+  .profiles {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+  <div class="logo">PRIVATE CONNECTIONS</div>
+
+  <nav>
+    <a href="#home">HOME</a>
+    <a href="#profiles">DIRECTORY</a>
+    <a href="#contact">CONTACT</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+  <h1>Find Your Connection</h1>
+
+  <p>
+    Discover independent adult social and
+    companionship profiles across Kenya.
+    Explore profiles and request an introduction.
+  </p>
+
+  <a href="#profiles" class="gold-button">
+    EXPLORE DIRECTORY
+  </a>
+
+</section>
+
+<!-- DIRECTORY -->
+
+<section class="container" id="profiles">
+
+  <h2 class="section-title">Featured Profiles</h2>
+
+  <p class="section-subtitle">
+    Browse independent adult profiles.
+    All sample profiles below are illustrative.
+  </p>
+
+  <!-- SEARCH -->
+
+  <div class="filters">
+
+    <input
+      id="search"
+      type="text"
+      placeholder="Search by name..."
+      oninput="filterProfiles()"
+    >
+
+    <select id="location"
+      onchange="filterProfiles()">
+
+      <option value="">All locations</option>
+      <option value="Nairobi">Nairobi</option>
+      <option value="Mombasa">Mombasa</option>
+      <option value="Kisumu">Kisumu</option>
+
+    </select>
+
+  </div>
+
+  <!-- PROFILE GRID -->
+
+  <div class="profiles" id="profileList">
+
+    <article class="card"
+      data-name="Amara"
+      data-location="Nairobi">
+
+      <div class="profile-image">
+
+        <img
+          src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600"
+          alt="Illustrative portrait of an adult woman"
+          loading="lazy">
+
+        <span class="verified">18+ DIRECTORY</span>
+
+      </div>
+
+      <div class="profile-content">
+
+        <h3>Amara</h3>
+
+        <div class="profile-meta">
+          <span>Age: 25+</span>
+          <span>📍 Nairobi</span>
+        </div>
+
+        <div class="rating">★★★★★</div>
+
+        <p class="description">
+          Illustrative profile for a verified
+          independent adult social directory.
+        </p>
+
+        <div class="price">
+          KSh 3,000
+          <small>/ event booking</small>
+        </div>
+
+        <a href="#contact" class="contact">
+          REQUEST INTRODUCTION
+        </a>
+
+      </div>
+    </article>
+
+    <article class="card"
+      data-name="Zuri"
+      data-location="Mombasa">
+
+      <div class="profile-image">
+
+        <img
+          src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=600"
+          alt="Illustrative portrait of an adult woman"
+          loading="lazy">
+
+        <span class="verified">18+ DIRECTORY</span>
+
+      </div>
+
+      <div class="profile-content">
+
+        <h3>Zuri</h3>
+
+        <div class="profile-meta">
+          <span>Age: 28+</span>
+          <span>📍 Mombasa</span>
+        </div>
+
+        <div class="rating">★★★★☆</div>
+
+        <p class="description">
+          Illustrative profile for an independent
+          adult social directory.
+        </p>
+
+        <div class="price">
+          KSh 2,500
+          <small>/ event booking</small>
+        </div>
+
+        <a href="#contact" class="contact">
+          REQUEST INTRODUCTION
+        </a>
+
+      </div>
+    </article>
+
+    <article class="card"
+      data-name="Nia"
+      data-location="Kisumu">
+
+      <div class="profile-image">
+
+        <img
+          src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=600"
+          alt="Illustrative portrait of an adult woman"
+          loading="lazy">
+
+        <span class="verified">18+ DIRECTORY</span>
+
+      </div>
+
+      <div class="profile-content">
+
+        <h3>Nia</h3>
+
+        <div class="profile-meta">
+          <span>Age: 26+</span>
+          <span>📍 Kisumu</span>
+        </div>
+
+        <div class="rating">★★★★★</div>
+
+        <p class="description">
+          Illustrative profile for an independent
+          adult social directory.
+        </p>
+
+        <div class="price">
+          KSh 2,000
+          <small>/ event booking</small>
+        </div>
+
+        <a href="#contact" class="contact">
+          REQUEST INTRODUCTION
+        </a>
+
+      </div>
+    </article>
+
+  </div>
+
+  <!-- SAFETY NOTICE -->
+
+  <div class="notice">
+
+    <strong>Privacy and transparency</strong><br>
+
+    This directory is intended for consenting adults
+    aged 18 and older. Profiles require the person's
+    permission. Ratings must be based on genuine,
+    consented feedback. Fees must be disclosed clearly
+    before any transaction. No sensitive personal
+    information or M-Pesa PINs should be collected.
+
+  </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="container" id="contact">
+
+  <h2 class="section-title">Contact Administration</h2>
+
+  <p class="section-subtitle">
+    For profile enquiries, listing information and
+    lawful social event bookings, contact administration
+    through WhatsApp.
+  </p>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  PRIVATE CONNECTIONS © 2026<br>
+  Premium Adult Social Directory · Kenya · 18+
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+
+<div class="whatsapp-float">
+
+  <div class="wa-options" id="waOptions">
+
+    <a href="https://wa.me/254790357975"
+       target="_blank"
+       rel="noopener noreferrer">
+      WhatsApp 0790 357 975
+    </a>
+
+    <a href="https://wa.me/254702312650"
+       target="_blank"
+       rel="noopener noreferrer">
+      WhatsApp 0702 312 650
+    </a>
+
+  </div>
+
+  <button class="wa-main"
+    onclick="toggleWhatsApp()">
+
+    ☎ WhatsApp Us
+
+  </button>
+
+</div>
+
+<!-- INTERNAL JAVASCRIPT -->
+
+<script>
+
+function toggleWhatsApp() {
+
+  document.getElementById("waOptions")
+    .classList.toggle("show");
+
+}
+
+function filterProfiles() {
+
+  const search =
+    document.getElementById("search")
+    .value.toLowerCase();
+
+  const location =
+    document.getElementById("location").value;
+
+  document.querySelectorAll(".card").forEach(card => {
+
+    const name =
+      card.dataset.name.toLowerCase();
+
+    const city =
+      card.dataset.location;
+
+    card.style.display =
+      name.includes(search) &&
+      (!location || city === location)
+      ? "block" : "none";
+
+  });
+
+}
+
+</script>
+
+</body>
+</html>
