@@ -84,28 +84,43 @@ nav a:hover {
 ========================= */
 
 .hero {
-  min-height: 460px;
-  padding: 90px 20px;
+  min-height: 560px;
+  padding: 100px 20px;
   text-align: center;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   background:
-    radial-gradient(ellipse at center,
-    #493722 0%, #17120d 35%, #080808 75%);
+    linear-gradient(90deg, rgba(8, 8, 8, .88), rgba(8, 8, 8, .38)),
+    url("https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=2200&q=85") center 35% / cover,
+    #17120d;
+}
+
+.hero .eyebrow,
+.section-eyebrow {
+  color: var(--light-gold);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.hero .eyebrow {
+  margin-bottom: 18px;
 }
 
 .hero h1 {
   font-family: Georgia, serif;
   font-size: clamp(38px, 6vw, 68px);
-  color: var(--gold);
+  color: #f5f0e7;
+  text-shadow: 0 3px 24px #000;
   margin-bottom: 20px;
 }
 
 .hero p {
   max-width: 600px;
-  color: #bbb;
+  color: #e4ded4;
   line-height: 1.9;
 }
 
@@ -140,6 +155,76 @@ nav a:hover {
   color: var(--muted);
   margin-bottom: 30px;
   line-height: 1.7;
+}
+
+/* =========================
+   EDITORIAL IMAGE GALLERY
+========================= */
+
+.experience {
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 20px 22px 65px;
+}
+
+.experience .section-title {
+  margin-top: 10px;
+}
+
+.scene-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.scene-card {
+  position: relative;
+  min-height: 390px;
+  overflow: hidden;
+  border: 1px solid #33291d;
+  border-radius: 10px;
+  background: #17120d;
+}
+
+.scene-card::after {
+  position: absolute;
+  inset: 35% 0 0;
+  content: "";
+  background: linear-gradient(transparent, #080808e8);
+}
+
+.scene-card img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  transition: transform .5s;
+}
+
+.scene-card:hover img {
+  transform: scale(1.04);
+}
+
+.scene-copy {
+  position: absolute;
+  z-index: 1;
+  right: 22px;
+  bottom: 22px;
+  left: 22px;
+}
+
+.scene-copy h3 {
+  color: #fff;
+  font-family: Georgia, serif;
+  font-size: 23px;
+  margin-bottom: 7px;
+}
+
+.scene-copy p {
+  color: #ddd4c7;
+  font-size: 13px;
+  line-height: 1.6;
 }
 
 /* =========================
@@ -192,7 +277,7 @@ nav a:hover {
 
 .profile-image {
   position: relative;
-  height: 290px;
+  height: 330px;
   overflow: hidden;
   background: #282016;
 }
@@ -254,7 +339,7 @@ nav a:hover {
 }
 
 .price {
-  color: var(--gold-light);
+  color: var(--light-gold);
   font-size: 18px;
   font-weight: bold;
   margin-top: 16px;
@@ -381,6 +466,24 @@ footer {
     padding: 45px 16px;
   }
 
+  .hero {
+    min-height: 490px;
+    padding: 75px 20px;
+  }
+
+  .experience {
+    padding: 10px 16px 45px;
+  }
+
+  .scene-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .scene-card {
+    min-height: 320px;
+  }
+
   .profile-image {
     height: 260px;
   }
@@ -421,6 +524,7 @@ footer {
 
   <nav>
     <a href="#home">HOME</a>
+    <a href="#experience">EXPERIENCE</a>
     <a href="#profiles">DIRECTORY</a>
     <a href="#contact">CONTACT</a>
     <a href="auth.html">ACCOUNT</a>
@@ -431,6 +535,7 @@ footer {
 
 <section class="hero" id="home">
 
+  <span class="eyebrow">Private connections · Kenya</span>
   <h1>Find Your Connection</h1>
 
   <p>
@@ -442,6 +547,54 @@ footer {
   <a href="#profiles" class="gold-button">
     EXPLORE DIRECTORY
   </a>
+
+</section>
+
+<!-- EDITORIAL GALLERY -->
+
+<section class="experience" id="experience">
+
+  <span class="section-eyebrow">A considered introduction</span>
+  <h2 class="section-title">Make room for the moment</h2>
+  <p class="section-subtitle">
+    Explore a more personal directory, with the freedom to choose
+    your setting, your pace and the company you keep.
+  </p>
+
+  <div class="scene-grid">
+    <article class="scene-card">
+      <img
+        src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=85"
+        alt="Fashion portrait in a stylish evening look"
+        loading="lazy">
+      <div class="scene-copy">
+        <h3>Arrive in your own style</h3>
+        <p>Browse expressive, polished profile imagery.</p>
+      </div>
+    </article>
+
+    <article class="scene-card">
+      <img
+        src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=85"
+        alt="Editorial fashion portrait in warm evening light"
+        loading="lazy">
+      <div class="scene-copy">
+        <h3>Take your time</h3>
+        <p>Start with a conversation and agree on details clearly.</p>
+      </div>
+    </article>
+
+    <article class="scene-card">
+      <img
+        src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=900&q=85"
+        alt="Elegant portrait with a relaxed, confident look"
+        loading="lazy">
+      <div class="scene-copy">
+        <h3>Keep it personal</h3>
+        <p>Choose an introduction that feels right for you.</p>
+      </div>
+    </article>
+  </div>
 
 </section>
 
@@ -490,8 +643,10 @@ footer {
       <div class="profile-image">
 
         <img
-          src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600"
-          alt="Illustrative portrait of an adult woman"
+          src="https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=crop&w=800&q=85"
+          alt="Illustrative fashion portrait for the Amara sample profile"
+          width="800"
+          height="1000"
           loading="lazy">
 
         <span class="verified">18+ DIRECTORY</span>
@@ -533,8 +688,10 @@ footer {
       <div class="profile-image">
 
         <img
-          src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=600"
-          alt="Illustrative portrait of an adult woman"
+          src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=85"
+          alt="Illustrative fashion portrait for the Zuri sample profile"
+          width="800"
+          height="1000"
           loading="lazy">
 
         <span class="verified">18+ DIRECTORY</span>
@@ -576,8 +733,10 @@ footer {
       <div class="profile-image">
 
         <img
-          src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=600"
-          alt="Illustrative portrait of an adult woman"
+          src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=800&q=85"
+          alt="Illustrative fashion portrait for the Nia sample profile"
+          width="800"
+          height="1000"
           loading="lazy">
 
         <span class="verified">18+ DIRECTORY</span>
